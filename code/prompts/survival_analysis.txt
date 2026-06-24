@@ -1,0 +1,17 @@
+Perform Kaplan-Meier survival analysis on the clinical data at {input_path}.
+
+The table contains a time-to-event column ({time_col}), an event indicator column
+({event_col}, 1 = event occurred, 0 = censored), and a grouping variable
+({grouping_variable}).
+
+Steps:
+- Stratify by {grouping_variable}.
+- Fit Kaplan-Meier curves per group (use lifelines).
+- Run a log-rank test comparing the groups.
+
+Deliverables:
+- Kaplan-Meier survival curves with at-risk counts (PNG).
+- A table of median survival per group (CSV).
+- Log-rank test statistic and p-value, with a written interpretation.
+
+Save all figures and tables to the working directory.

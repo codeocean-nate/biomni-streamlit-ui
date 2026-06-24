@@ -1,0 +1,4 @@
+What can you help me with? Briefly summarize your biomedical analysis
+capabilities, the databases and tools you can access, and the kinds of outputs
+(figures, tables, reports) you can produce. Then suggest a few concrete next
+steps a scientist could ask you to do.

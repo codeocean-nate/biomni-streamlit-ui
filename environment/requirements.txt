@@ -1,0 +1,45 @@
+# Biomni-on-Code-Ocean — Python dependencies (pip-based "lite E1").
+#
+# `pip install biomni` only pulls pydantic/langchain/python-dotenv, so the agent
+# runtime, every LLM provider Biomni supports, and a working scientific stack are
+# pinned explicitly here. This builds in minutes (vs. 10+ hours for the full conda
+# E1). For R + the full CLI bioinformatics toolset, use the conda fixed_env.yml
+# path documented in the README instead.
+
+# --- Biomni agent core ------------------------------------------------------
+biomni
+langgraph>=0.2
+langchain>=0.3
+langchain-core>=0.3
+langchain-community>=0.3
+python-dotenv
+
+# --- LLM providers (the "multiple models" Biomni can use) -------------------
+langchain-anthropic>=0.2     # Anthropic (Claude)  — recommended default
+langchain-openai>=0.2        # OpenAI, Azure OpenAI, Gemini, Groq, Custom (also imported by the tool retriever)
+langchain-aws>=0.2           # AWS Bedrock
+langchain-ollama>=0.2        # Local Ollama models
+
+# --- Interactive UI + reporting --------------------------------------------
+streamlit>=1.36
+weasyprint>=62               # PDF conversation traces (save_conversation_history)
+markdown
+
+# --- Scientific stack for common analyses ----------------------------------
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+matplotlib
+seaborn
+openpyxl
+pyarrow
+
+# --- Bioinformatics (Python) ------------------------------------------------
+biopython
+anndata
+scanpy
+pydeseq2          # DESeq2-equivalent differential expression
+lifelines         # survival analysis (Kaplan-Meier, Cox)
+gseapy            # gene-set / pathway enrichment

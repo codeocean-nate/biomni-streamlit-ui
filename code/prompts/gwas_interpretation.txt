@@ -1,0 +1,16 @@
+Interpret the GWAS summary statistics at {input_path} (columns include SNP, chr,
+bp, p-value, and effect size).
+
+Steps:
+- Generate a Manhattan plot and a QQ plot.
+- Identify genome-wide significant loci (p < 5e-8) and map them to nearby genes.
+- Perform gene-level aggregation and pathway/gene-set enrichment on the
+  implicated genes (use gseapy where useful).
+
+Deliverables:
+- Manhattan plot and QQ plot (PNGs).
+- A table of significant loci with nearest gene and p-value (CSV).
+- A table of enriched pathways (CSV).
+- A written interpretation of the most notable signals and pathways.
+
+Save all figures and tables to the working directory.

@@ -1,0 +1,15 @@
+Perform DESeq2-style differential expression analysis on the RNA-seq count matrix
+at {input_path}. The sample metadata (condition labels) is at {metadata_path}.
+
+Compare {condition_a} vs {condition_b}. Use pydeseq2.
+
+Deliverables:
+- A volcano plot (log2 fold-change vs -log10 adjusted p-value) saved as a PNG.
+- An MA plot saved as a PNG.
+- A table of the top 50 differentially expressed genes (by adjusted p-value),
+  with log2FC, p-value, and adjusted p-value, saved as CSV.
+- A short written summary of the most significant up- and down-regulated genes
+  and any obvious biological themes.
+
+Apply an adjusted p-value threshold of 0.05 and |log2FC| >= 1 for "significant".
+Save all figures and tables to the working directory.

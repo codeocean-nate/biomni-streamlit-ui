@@ -1,0 +1,16 @@
+Perform single-cell RNA-seq cell-type annotation on the AnnData (.h5ad) file at
+{input_path}.
+
+Steps:
+- QC filtering (min genes/cell, max mito %), normalization, log1p, HVG selection.
+- PCA, neighbors, Leiden clustering, UMAP.
+- Marker-based cell-type annotation using canonical markers (use scanpy
+  rank_genes_groups; map clusters to cell types from the top markers).
+
+Deliverables:
+- A UMAP colored by annotated cell type (PNG).
+- A dot plot of the top marker genes per cell type (PNG).
+- A table of cell-type proportions (CSV).
+- A short written summary of the cell types found and their defining markers.
+
+Save all figures and tables to the working directory.

@@ -1,0 +1,17 @@
+# Streamlit theme for the Biomni workspace. Pins a light theme so input widgets
+# (text area, buttons, selectbox) render on cream rather than Streamlit's dark
+# default. Read automatically when Streamlit is launched from this directory.
+[theme]
+base = "light"
+primaryColor = "#C9C93F"             # Biomni yellow accent
+backgroundColor = "#FAF9F0"          # cream page
+secondaryBackgroundColor = "#FFFFFF" # panels / widgets
+textColor = "#2B2B27"
+font = "sans serif"
+
+[server]
+headless = true
+runOnSave = true
+
+[browser]
+gatherUsageStats = false

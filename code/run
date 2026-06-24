@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Code Ocean entrypoint for a Reproducible Run / pipeline step (headless batch).
+#
+# Code Ocean executes this file from /code. It runs the Biomni agent on a prompt
+# and writes all outputs to /results. The prompt comes from (in priority order):
+#   1. the BIOMNI_PROMPT environment variable / app parameter
+#   2. /data/user-input/prompt.txt
+#   3. the first *.txt file in /data/user-input
+#
+# For interactive chat, use run_app.sh (Streamlit) in a Cloud Workstation instead.
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+# Activate the biomni_e1 conda env (created by the Code Ocean environment build).
+for _base in /opt/conda /opt/mambaforge /opt/miniconda3 "$HOME/miniconda3"; do
+    if [ -f "$_base/etc/profile.d/conda.sh" ]; then
+        # shellcheck disable=SC1091
+        source "$_base/etc/profile.d/conda.sh"
+        break
+    fi
+done
+command -v conda >/dev/null 2>&1 && conda activate biomni_e1 2>/dev/null || true
+
+ARGS=(--datalake /data/biomni-datalake --input /data/user-input --output /results)
+
+# Prompt precedence: first positional Code Ocean parameter ($1), then the
+# BIOMNI_PROMPT env var, then run_biomni.py falls back to /data/user-input/*.txt.
+if [ -n "${1:-}" ]; then
+    ARGS+=(--prompt "$1")
+elif [ -n "${BIOMNI_PROMPT:-}" ]; then
+    ARGS+=(--prompt "${BIOMNI_PROMPT}")
+fi
+
+python -u run_biomni.py "${ARGS[@]}"

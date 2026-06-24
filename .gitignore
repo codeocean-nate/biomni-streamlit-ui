@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Streamlit / app dev artifacts
+app_results/
+.biomni_work/
+
+# Local datalake downloads (use a Code Ocean data asset instead)
+biomni_data/
+datalake/
+data/
+
+# Local dev only (machine-specific preview paths)
+.claude/
+
+# OS
+.DS_Store
