@@ -16,7 +16,7 @@ done
 command -v conda >/dev/null 2>&1 && conda activate biomni_e1 2>/dev/null || true
 
 PORT="${STREAMLIT_PORT:-8501}"
-exec streamlit run app.py \
+exec streamlit run streamlit_app.py \
     --server.port "${PORT}" \
     --server.address 0.0.0.0 \
     --server.headless true \
